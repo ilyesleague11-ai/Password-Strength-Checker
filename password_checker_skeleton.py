@@ -1,57 +1,29 @@
+
 import string
+import getpass
 
-
-
-password = input("Enter the password: ")
-
-upper_case = any([1 if c in string.ascii_uppercase else 0 for c in password])
-lower_case = any([1 if c in string.ascii_lowercase else 0 for c in password])
-special = any([1 if c in string.punctuation else 0 for c in password])
-digits = any([1 if c in string.digits else 0 for c in password])
-
-
-characters = [upper_case, lower_case, special, digits]
-
-length = len(password)
-
-score = 0
-
+# Load common passwords
 with open('common.txt', 'r', encoding='utf-8', errors='replace') as f:
     common = f.read().splitlines()
 
-if password in common:
-    print("Password was found in a common list. Score: 0 / 7")
-    exit()
 
-if length > 8:
-    score += 1
-if length > 12:
-    score += 1
-if length > 17:
-    score += 1
-if length > 20:
-    score += 1
+def check(password):
+    # TODO: Check whether the password is in the common list
 
+    # TODO: Check uppercase and lowercase letters
 
-print(f"Password length is {str(length)}, adding {str(score)} points!")
+    # TODO: Check special characters and digits
 
-if sum(characters) > 1:
-    score += 1
-if sum(characters) > 2:
-    score += 1
-if sum(characters) > 3:
-    score += 1
+    # TODO: Calculate password length points
 
-print(f"Password length is {str(sum(characters))} different character types, adding {str(sum(characters) - 1)} points!")
+    # TODO: Calculate character type points
+
+    # TODO: Determine password strength
+
+    pass
 
 
-if score < 4:
-    print(f"Password is quite weak. Score: {str(score)} / 7")
+# Get password securely
+password = getpass.getpass("Enter your password: ")
 
-elif score == 4:
-    print(f"Password is ok! Score: {str(score)} / 7")
-
-elif 4 < score < 6:
-    print(f"Password is pretty good! Score: {str(score)} / 7")
-elif score > 6:
-    print(f"Password is strong! Score: {str(score)} / 7")
+check(password)
